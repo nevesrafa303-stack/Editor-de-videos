@@ -141,7 +141,7 @@ chat bubbles, distorted hands, extra fingers, cartoon, 3D render
 > vidas, você pode ter um plano empresarial com o Sírio-Libanês na rede, dependendo do plano. É exclusivo pra CNPJ ou
 > MEI. Toca no botão abaixo, preenche o formulário e veja as opções com o Sírio na rede.
 
-**Tamanho:** 98 palavras, cerca de 2,5 palavras por segundo, então ~40 s.
+**Tamanho:** 104 palavras, cerca de 2,6 palavras por segundo, então ~40 s (19 a 22 palavras por cena de 8 s).
 
 **Ganchos alternativos para teste A/B (cena 1):**
 - "Nem todo mundo que é atendido no Sírio-Libanês paga tudo no particular."
