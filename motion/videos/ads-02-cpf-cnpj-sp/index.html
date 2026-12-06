@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face{font-family:"Montserrat";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-700.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-800.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:900;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-900.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-400.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-500.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-600.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-800.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SairaSemiCondensed-normal-700.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/SairaSemiCondensed-normal-800.woff2") format("woff2");}
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #071429; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #071429; font-family: "Poppins", Arial, sans-serif; color: #fff; }
+      .ic { display: inline-flex; }
+      .ic svg { width: 100%; height: 100%; }
+      #vw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+      #v-src { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #sirW { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+      
+      #sirC{position:absolute;left:60px;top:558px;width:960px;height:640px;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(2,8,20,.6),0 0 0 6px #fff;}
+      #sirC .gr{position:absolute;left:0;right:0;bottom:0;height:290px;background:linear-gradient(180deg,rgba(3,10,23,0),rgba(3,10,23,.88));}
+      #sirC .nm{position:absolute;left:40px;bottom:30px;width:880px;}
+      #sirC .nm b{display:block;font-family:"Montserrat",Arial,sans-serif;font-weight:900;line-height:1;color:#fff;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.45);}
+      #sirC .nm i{display:flex;align-items:center;gap:10px;margin-top:10px;font-style:normal;font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:28px;color:#99F6E4;white-space:nowrap;}
+      #sirC .tag{position:absolute;left:34px;top:30px;display:flex;align-items:center;gap:10px;padding:8px 22px 8px 10px;border-radius:30px;background:#0F766E;color:#fff;font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:31px;line-height:1;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 26px rgba(2,8,20,.45);}
+      #sirC .tag .cd{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;}
+      #sirC .sw{position:absolute;top:-60px;left:-260px;width:160px;height:760px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));}
+      #sirV { position: absolute; inset: 0; transform-origin: 40% 45%; }
+      #v-sirio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      .pip { position: absolute; z-index: 5; }
+      #pipA { left: 792px; top: 1108px; width: 250px; height: 250px; }
+      #pipB { left: 390px; top: 985px; width: 300px; height: 300px; }
+      .pip-in { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #071429; box-shadow: 0 0 0 7px #fff, 0 18px 50px rgba(2,8,20,.6), 0 0 60px rgba(20,184,166,.55); }
+      #v-pip1 { position: absolute; left: -53.2px; top: -172px; width: 356.40000000000003px; height: 633.6px; object-fit: cover; }
+      #v-pip2 { position: absolute; left: -49.8px; top: -195.95px; width: 399.6px; height: 710.4px; object-fit: cover; }
+      .pip-ring { position: absolute; inset: -20px; border-radius: 50%; border: 5px dashed rgba(153,246,228,.85); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="58.4" data-width="1080" data-height="1920">
+      <div id="vw">
+        <video id="v-src" class="clip" data-start="0" data-duration="58.4" data-track-index="0" muted playsinline src="assets/video/src.mp4"></video>
+      </div>
+      <div id="pipA" class="pip" data-layout-allow-overflow><div id="ringA" class="pip-ring" data-layout-ignore></div><div class="pip-in"><video id="v-pip1" class="clip" data-start="25.087" data-duration="6.136" data-media-start="25.087" data-track-index="1" muted playsinline src="assets/video/src.mp4"></video></div></div>
+      <div id="pipB" class="pip" data-layout-allow-overflow><div id="ringB" class="pip-ring" data-layout-ignore></div><div class="pip-in"><video id="v-pip2" class="clip" data-start="55.932" data-duration="2.468" data-media-start="55.932" data-track-index="1" muted playsinline src="assets/video/src.mp4"></video></div></div>
+      <div id="hd" data-composition-id="hd" data-composition-src="compositions/hd.html" data-start="0" data-duration="58.4" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:6"></div>
+      <div id="tc" data-composition-id="tc" data-composition-src="compositions/tc.html" data-start="0" data-duration="58.4" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>
+      <div id="lc" data-composition-id="lc" data-composition-src="compositions/lc.html" data-start="0" data-duration="58.4" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>
+      <div id="hi" data-composition-id="hi" data-composition-src="compositions/hi.html" data-start="25.087" data-duration="6.136" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:4"></div>
+      <div id="ec" data-composition-id="ec" data-composition-src="compositions/ec.html" data-start="55.932" data-duration="2.468" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:4"></div>
+      <div id="lf" data-composition-id="lf" data-composition-src="compositions/lf.html" data-start="0" data-duration="58.4" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:6"></div>
+      <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" data-start="0" data-duration="58.4" data-track-index="8" data-track-kind="captions" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:7"></div>
+      <div id="sirW"><div id="sirC" data-layout-allow-overflow><div id="sirV"><video id="v-sirio" class="clip" data-start="25.387" data-duration="2.093" data-media-start="0.2" data-track-index="2" muted playsinline src="assets/video/sirio-fachada.mp4"></video></div><span class="gr"></span><span class="sw" id="hs0"></span>
+      <span class="tag" id="ht0"><span class="cd"><span class="ic" style="width:26px;height:26px;color:#0F766E"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span>2º melhor hospital do Brasil*</span>
+      <div class="nm"><b style="font-size:80px">Sírio-Libanês</b><i><span class="ic" style="width:26px;height:26px;color:#99F6E4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span>Bela Vista · São Paulo</i></div></div></div>
+      <audio id="a-voice" class="clip" data-start="0" data-duration="58.4" data-track-index="10" data-volume="1" src="assets/audio/voice.wav"></audio>
+      <audio id="a-bgm" class="clip" data-start="0" data-duration="58.4" data-track-index="11" data-volume="1.3" src="assets/audio/bgm_duck.wav"></audio>
+      <audio id="sfx-0-pop2" class="clip" data-start="0.182" data-duration="0.235" data-track-index="12" data-volume="0.35" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-1-card" class="clip" data-start="2.673" data-duration="0.581" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_card.wav"></audio>
+      <audio id="sfx-2-stamp" class="clip" data-start="4.337" data-duration="0.318" data-track-index="12" data-volume="0.5" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-3-stamp" class="clip" data-start="5.404" data-duration="0.318" data-track-index="12" data-volume="0.45" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-4-pop" class="clip" data-start="7.363" data-duration="0.235" data-track-index="12" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-5-riser" class="clip" data-start="8.117" data-duration="1.124" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_riser.wav"></audio>
+      <audio id="sfx-6-pop" class="clip" data-start="9.004" data-duration="0.235" data-track-index="13" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-7-impact" class="clip" data-start="9.035" data-duration="1.7" data-track-index="14" data-volume="0.35" src="assets/audio/sfx_impact.wav"></audio>
+      <audio id="sfx-8-pop2" class="clip" data-start="10.714" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-9-check" class="clip" data-start="11.552" data-duration="0.779" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_check.wav"></audio>
+      <audio id="sfx-10-pop" class="clip" data-start="13.268" data-duration="0.235" data-track-index="12" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-11-stamp" class="clip" data-start="14.573" data-duration="0.318" data-track-index="12" data-volume="0.45" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-12-card" class="clip" data-start="15.593" data-duration="0.581" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_card.wav"></audio>
+      <audio id="sfx-13-check" class="clip" data-start="17.408" data-duration="0.779" data-track-index="12" data-volume="0.35" src="assets/audio/sfx_check.wav"></audio>
+      <audio id="sfx-14-check" class="clip" data-start="18.977" data-duration="0.779" data-track-index="12" data-volume="0.35" src="assets/audio/sfx_check.wav"></audio>
+      <audio id="sfx-15-pop" class="clip" data-start="21.051" data-duration="0.235" data-track-index="12" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-16-pop" class="clip" data-start="22.58" data-duration="0.235" data-track-index="12" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-17-stamp" class="clip" data-start="23.327" data-duration="0.318" data-track-index="12" data-volume="0.45" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-18-whoosh" class="clip" data-start="24.947" data-duration="1.132" data-track-index="12" data-volume="0.45" src="assets/audio/sfx_whoosh.wav"></audio>
+      <audio id="sfx-19-impact" class="clip" data-start="25.54" data-duration="1.7" data-track-index="13" data-volume="0.3" src="assets/audio/sfx_impact.wav"></audio>
+      <audio id="sfx-20-shimmer" class="clip" data-start="25.718" data-duration="1.545" data-track-index="14" data-volume="0.25" src="assets/audio/sfx_shimmer.wav"></audio>
+      <audio id="sfx-21-whoosh2" class="clip" data-start="26.99" data-duration="1.132" data-track-index="12" data-volume="0.35" src="assets/audio/sfx_whoosh2.wav"></audio>
+      <audio id="sfx-22-impact" class="clip" data-start="27.253" data-duration="1.7" data-track-index="13" data-volume="0.25" src="assets/audio/sfx_impact.wav"></audio>
+      <audio id="sfx-23-whoosh2" class="clip" data-start="28.931" data-duration="1.132" data-track-index="12" data-volume="0.35" src="assets/audio/sfx_whoosh2.wav"></audio>
+      <audio id="sfx-24-impact" class="clip" data-start="29.194" data-duration="1.7" data-track-index="13" data-volume="0.25" src="assets/audio/sfx_impact.wav"></audio>
+      <audio id="sfx-25-stamp" class="clip" data-start="29.952" data-duration="0.318" data-track-index="14" data-volume="0.45" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-26-whoosh" class="clip" data-start="30.633" data-duration="1.132" data-track-index="12" data-volume="0.4" src="assets/audio/sfx_whoosh.wav"></audio>
+      <audio id="sfx-27-card" class="clip" data-start="31.233" data-duration="0.581" data-track-index="13" data-volume="0.3" src="assets/audio/sfx_card.wav"></audio>
+      <audio id="sfx-28-check" class="clip" data-start="31.384" data-duration="0.779" data-track-index="14" data-volume="0.4" src="assets/audio/sfx_check.wav"></audio>
+      <audio id="sfx-29-check" class="clip" data-start="33.37" data-duration="0.779" data-track-index="12" data-volume="0.4" src="assets/audio/sfx_check.wav"></audio>
+      <audio id="sfx-30-check" class="clip" data-start="34.757" data-duration="0.779" data-track-index="12" data-volume="0.4" src="assets/audio/sfx_check.wav"></audio>
+      <audio id="sfx-31-pop" class="clip" data-start="36.511" data-duration="0.235" data-track-index="12" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-32-pop2" class="clip" data-start="37.313" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-33-pop2" class="clip" data-start="38.316" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-34-pop2" class="clip" data-start="39.266" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-35-pop2" class="clip" data-start="39.863" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-36-stamp" class="clip" data-start="41.082" data-duration="0.318" data-track-index="12" data-volume="0.45" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-37-stamp" class="clip" data-start="42.974" data-duration="0.318" data-track-index="12" data-volume="0.5" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-38-impact" class="clip" data-start="42.986" data-duration="1.7" data-track-index="13" data-volume="0.3" src="assets/audio/sfx_impact.wav"></audio>
+      <audio id="sfx-39-stamp" class="clip" data-start="45.603" data-duration="0.318" data-track-index="12" data-volume="0.45" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-40-pop" class="clip" data-start="47.029" data-duration="0.235" data-track-index="12" data-volume="0.4" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-41-tap" class="clip" data-start="48.706" data-duration="0.172" data-track-index="12" data-volume="0.55" src="assets/audio/sfx_tap.wav"></audio>
+      <audio id="sfx-42-pop2" class="clip" data-start="49.329" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-43-chime" class="clip" data-start="50.669" data-duration="1.223" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_chime.wav"></audio>
+      <audio id="sfx-44-pop" class="clip" data-start="51.481" data-duration="0.235" data-track-index="13" data-volume="0.25" src="assets/audio/sfx_pop.wav"></audio>
+      <audio id="sfx-45-pop2" class="clip" data-start="53.241" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-46-pop2" class="clip" data-start="53.838" data-duration="0.235" data-track-index="12" data-volume="0.3" src="assets/audio/sfx_pop2.wav"></audio>
+      <audio id="sfx-47-stamp" class="clip" data-start="54.422" data-duration="0.318" data-track-index="12" data-volume="0.4" src="assets/audio/sfx_stamp.wav"></audio>
+      <audio id="sfx-48-whoosh" class="clip" data-start="55.762" data-duration="1.132" data-track-index="12" data-volume="0.4" src="assets/audio/sfx_whoosh.wav"></audio>
+      <audio id="sfx-49-chime" class="clip" data-start="56.253" data-duration="1.223" data-track-index="13" data-volume="0.35" src="assets/audio/sfx_chime.wav"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vw",{transformOrigin:"50% 55%"},0);
+      tl.set("#vw",{scale:1},0);
+      tl.to("#vw",{scale:1.012,duration:1.587,ease:"none"},0);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},1.587);
+      tl.to("#vw",{scale:1.064,duration:2.539,ease:"none"},1.747);
+      tl.to("#vw",{scale:1.104,duration:0.16,ease:"power3.out"},4.286);
+      tl.to("#vw",{scale:1.116,duration:0.987,ease:"none"},4.446);
+      tl.to("#vw",{scale:1.13,duration:0.16,ease:"power3.out"},5.433);
+      tl.to("#vw",{scale:1.14,duration:1.974,ease:"none"},5.593);
+      tl.set("#vw",{transformOrigin:"50% 48%"},7.567);
+      tl.set("#vw",{scale:1},7.567);
+      tl.to("#vw",{scale:1.012,duration:0.219,ease:"none"},7.567);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},7.786);
+      tl.to("#vw",{scale:1.067,duration:1.221,ease:"none"},7.946);
+      tl.set("#vw",{scale:1.06},9.167);
+      tl.to("#vw",{scale:1.072,duration:0.309,ease:"none"},9.167);
+      tl.to("#vw",{scale:1.1,duration:0.16,ease:"power3.out"},9.476);
+      tl.to("#vw",{scale:1.11,duration:1.797,ease:"none"},9.636);
+      tl.set("#vw",{scale:1},11.433);
+      tl.to("#vw",{scale:1.012,duration:0.223,ease:"none"},11.433);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},11.656);
+      tl.to("#vw",{scale:1.067,duration:0.351,ease:"none"},11.816);
+      tl.set("#vw",{scale:1.06},12.167);
+      tl.to("#vw",{scale:1.072,duration:1.119,ease:"none"},12.167);
+      tl.to("#vw",{scale:1.1,duration:0.16,ease:"power3.out"},13.286);
+      tl.to("#vw",{scale:1.112,duration:1.5,ease:"none"},13.446);
+      tl.to("#vw",{scale:1.1,duration:0.16,ease:"power3.out"},14.946);
+      tl.to("#vw",{scale:1.11,duration:0.56,ease:"none"},15.106);
+      tl.set("#vw",{transformOrigin:"50% 32%"},15.666);
+      tl.set("#vw",{scale:1},15.666);
+      tl.to("#vw",{scale:1.015,duration:3.601,ease:"none"},15.666);
+      tl.set("#vw",{scale:1.07},19.267);
+      tl.to("#vw",{scale:1.082,duration:1.397,ease:"none"},19.267);
+      tl.to("#vw",{scale:1.122,duration:0.16,ease:"power3.out"},20.664);
+      tl.to("#vw",{scale:1.137,duration:1.743,ease:"none"},20.824);
+      tl.set("#vw",{scale:1},22.567);
+      tl.to("#vw",{scale:1.015,duration:0.933,ease:"none"},22.567);
+      tl.set("#vw",{transformOrigin:"50% 46%"},23.5);
+      tl.set("#vw",{scale:1},23.5);
+      tl.to("#vw",{scale:1.012,duration:0.614,ease:"none"},23.5);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},24.114);
+      tl.to("#vw",{scale:1.067,duration:0.859,ease:"none"},24.274);
+      tl.set("#vw",{scale:1.06},25.133);
+      tl.to("#vw",{scale:1.075,duration:2.167,ease:"none"},25.133);
+      tl.set("#vw",{scale:1},27.3);
+      tl.to("#vw",{scale:1.015,duration:2,ease:"none"},27.3);
+      tl.set("#vw",{scale:1.06},29.3);
+      tl.to("#vw",{scale:1.075,duration:3.967,ease:"none"},29.3);
+      tl.set("#vw",{scale:1},33.267);
+      tl.to("#vw",{scale:1.012,duration:0.71,ease:"none"},33.267);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},33.977);
+      tl.to("#vw",{scale:1.067,duration:2.33,ease:"none"},34.137);
+      tl.set("#vw",{scale:1.06},36.467);
+      tl.to("#vw",{scale:1.075,duration:1,ease:"none"},36.467);
+      tl.set("#vw",{transformOrigin:"50% 46%"},37.467);
+      tl.set("#vw",{scale:1},37.467);
+      tl.to("#vw",{scale:1.015,duration:0.667,ease:"none"},37.467);
+      tl.set("#vw",{transformOrigin:"50% 75%"},38.134);
+      tl.set("#vw",{scale:1},38.134);
+      tl.to("#vw",{scale:1.012,duration:1.767,ease:"none"},38.134);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},39.901);
+      tl.to("#vw",{scale:1.067,duration:0.972,ease:"none"},40.061);
+      tl.set("#vw",{scale:1.07},41.033);
+      tl.to("#vw",{scale:1.082,duration:0.737,ease:"none"},41.033);
+      tl.to("#vw",{scale:1.122,duration:0.16,ease:"power3.out"},41.77);
+      tl.to("#vw",{scale:1.137,duration:1.003,ease:"none"},41.93);
+      tl.set("#vw",{scale:1},42.933);
+      tl.to("#vw",{scale:1.015,duration:2.067,ease:"none"},42.933);
+      tl.set("#vw",{scale:1.07},45);
+      tl.to("#vw",{scale:1.085,duration:0.533,ease:"none"},45);
+      tl.set("#vw",{scale:1},45.533);
+      tl.to("#vw",{scale:1.015,duration:1.4,ease:"none"},45.533);
+      tl.set("#vw",{scale:1.07},46.933);
+      tl.to("#vw",{scale:1.082,duration:1.724,ease:"none"},46.933);
+      tl.to("#vw",{scale:1.122,duration:0.16,ease:"power3.out"},48.657);
+      tl.to("#vw",{scale:1.137,duration:0.416,ease:"none"},48.817);
+      tl.set("#vw",{scale:1},49.233);
+      tl.to("#vw",{scale:1.012,duration:1.365,ease:"none"},49.233);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},50.598);
+      tl.to("#vw",{scale:1.067,duration:0.776,ease:"none"},50.758);
+      tl.set("#vw",{transformOrigin:"50% 48%"},51.534);
+      tl.set("#vw",{scale:1},51.534);
+      tl.to("#vw",{scale:1.015,duration:0.999,ease:"none"},51.534);
+      tl.set("#vw",{scale:1.06},52.533);
+      tl.to("#vw",{scale:1.072,duration:0.746,ease:"none"},52.533);
+      tl.to("#vw",{scale:1.1,duration:0.16,ease:"power3.out"},53.279);
+      tl.to("#vw",{scale:1.11,duration:0.994,ease:"none"},53.439);
+      tl.set("#vw",{scale:1},54.433);
+      tl.to("#vw",{scale:1.012,duration:0.383,ease:"none"},54.433);
+      tl.to("#vw",{scale:1.052,duration:0.16,ease:"power3.out"},54.816);
+      tl.to("#vw",{scale:1.067,duration:0.956,ease:"none"},54.976);
+      tl.set("#sirC",{opacity:0},0);
+      tl.fromTo("#sirC",{opacity:0,scale:0.7,transformPerspective:1400},{opacity:1,scale:1,duration:0.36,ease:"back.out(1.3)"},25.507);
+      tl.fromTo("#hs0",{x:0},{x:1500,duration:0.7,ease:"power2.inOut"},25.757);
+      tl.fromTo("#ht0",{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.32,ease:"back.out(1.9)"},25.807);
+      tl.fromTo("#sirV",{scale:1.0},{scale:1.08,duration:1.913,ease:"none"},25.507);
+      tl.to("#sirC",{opacity:0,x:-520,rotationY:35,scale:0.92,transformPerspective:1400,duration:0.24,ease:"power2.in"},27.18);
+      tl.set("#pipA,#pipB",{opacity:0,scale:0.4},0);
+      tl.to("#pipA",{opacity:1,scale:1,duration:0.4,ease:"back.out(1.6)"},25.337);
+      tl.to("#pipA",{opacity:0,scale:0.4,duration:0.25,ease:"power2.in"},30.773);
+      tl.to("#pipB",{opacity:1,scale:1,duration:0.4,ease:"back.out(1.6)"},56.282);
+      tl.fromTo("#ringA",{rotation:0},{rotation:360,duration:6.136,ease:"none"},25.087);
+      tl.fromTo("#ringB",{rotation:0},{rotation:240,duration:2.468,ease:"none"},55.932);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

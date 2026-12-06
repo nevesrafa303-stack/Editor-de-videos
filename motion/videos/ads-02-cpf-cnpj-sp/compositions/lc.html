@@ -1,0 +1,113 @@
+<template>
+  <style>
+@font-face{font-family:"Montserrat";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-700.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-800.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:900;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-900.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-400.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-500.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-600.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-800.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SairaSemiCondensed-normal-700.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/SairaSemiCondensed-normal-800.woff2") format("woff2");}
+#root{position:absolute;inset:0;overflow:visible;font-family:"Poppins",Arial,sans-serif;color:#fff;}
+.ic{display:inline-flex;}
+.ic svg{width:100%;height:100%;}
+.wcard{background:#fff;color:#0B1F3A;border-radius:28px;box-shadow:0 18px 44px rgba(2,8,20,.45);}
+.tdot{border-radius:50%;background:#0F766E;display:flex;align-items:center;justify-content:center;flex:none;}
+.chip{display:flex;align-items:center;gap:14px;height:84px;padding:0 34px 0 12px;border-radius:44px;background:#fff;color:#0B1F3A;border:3px solid #fff;font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:46px;line-height:1;text-transform:uppercase;white-space:nowrap;box-shadow:0 14px 34px rgba(2,8,20,.45);}
+.chip .cd{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:#0F766E;}
+.chip.or{background:#C2410C;color:#fff;} .chip.or .cd{background:#fff;}
+.chip.rd{background:#DC2626;color:#fff;} .chip.rd .cd{background:#fff;}
+.chip.gr{background:#16A34A;color:#fff;} .chip.gr .cd{background:#fff;}
+.chip.nv{background:#0B1F3A;color:#fff;border-color:rgba(153,246,228,.85);} .chip.nv .cd{background:#14B8A6;}
+
+.lc{position:absolute;left:0;width:1080px;top:1258px;height:130px;}
+.lcard{position:absolute;left:70px;width:940px;height:130px;display:flex;align-items:center;gap:24px;padding:0 30px;}
+.lt{display:block;font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:50px;line-height:1;text-transform:uppercase;color:#0B1F3A;white-space:nowrap;}
+.lk{display:block;font-style:normal;font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:32px;text-transform:uppercase;color:#0B1F3A;}
+.lk2{display:block;font-style:normal;font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:28px;color:#475569;margin-top:6px;white-space:nowrap;}
+.mini{display:flex;gap:18px;margin-top:8px;}
+.mini span{display:flex;align-items:center;gap:5px;font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:23px;color:#334155;white-space:nowrap;}
+.xx{margin-left:auto;width:84px;height:84px;border-radius:50%;background:#DC2626;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 20px rgba(220,38,38,.45);}
+.vid{margin-left:auto;text-align:center;padding:10px 18px;border-radius:20px;background:#C2410C;color:#fff;font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:24px;line-height:1.1;}
+.vid b{display:block;font-family:"Montserrat",Arial,sans-serif;font-weight:900;font-size:36px;}
+.bens{position:absolute;left:60px;width:960px;top:0;display:flex;gap:18px;}
+.ben{position:relative;flex:1;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 10px;}
+.ben b{font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:27px;line-height:1.02;text-transform:uppercase;text-align:center;color:#0B1F3A;}
+.ben small{font-family:"Poppins",Arial,sans-serif;font-weight:600;font-size:22px;color:#0F766E;}
+.ben .ok{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;}
+.peo{position:absolute;left:50px;width:980px;top:0;display:flex;gap:14px;}
+.pe{flex:1;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.pe b{font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:27px;line-height:1;text-transform:uppercase;color:#0B1F3A;white-space:nowrap;}
+#l5r{position:absolute;left:500px;top:25px;width:80px;height:80px;border-radius:50%;border:5px solid #14B8A6;opacity:0;}
+  </style>
+  <div id="root" data-composition-id="lc" data-width="1080" data-height="1920">
+
+    <div class="lc clip" id="l0" data-start="2.713" data-duration="4.618" data-track-index="0">
+      <div class="lcard wcard" id="l0c"><span class="tdot" style="width:80px;height:80px;background:#DC2626"><span class="ic" style="width:46px;height:46px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h14.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M4 7.5V6a2 2 0 0 1 2-2h10v3.5"/><path d="M16 13.5h4"/></svg></span></span>
+        <div><b class="lt">Plano de saúde no CPF</b><i class="lk2">pago como pessoa física</i></div>
+        <span class="xx" id="l0x"><span class="ic" style="width:54px;height:54px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span></span></div>
+    </div>
+    <div class="lc clip" id="l1" data-start="15.633" data-duration="6.895" data-track-index="0">
+      <div class="lcard wcard" id="l1c"><span class="tdot" style="width:80px;height:80px"><span class="ic" style="width:46px;height:46px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span></span>
+        <div><b class="lt">Plano empresarial</b><div class="mini"><span id="l1a"><span class="ic" style="width:24px;height:24px;color:#16A34A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>outras regras de preço</span><span id="l1b"><span class="ic" style="width:24px;height:24px;color:#16A34A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>muitas vezes mais em conta</span></div></div></div>
+    </div>
+    <div class="lc clip" id="l2" data-start="31.223" data-duration="5.256" data-track-index="0">
+      <div class="bens"><div class="ben wcard" id="l2b0"><span class="tdot" style="width:50px;height:50px"><span class="ic" style="width:30px;height:30px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M12 7.5v5M9.5 10h5"/></svg></span></span><b>Telemedicina<br>24 horas</b><span class="ok" id="l2k0"><span class="ic" style="width:26px;height:26px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></div><div class="ben wcard" id="l2b1"><span class="tdot" style="width:50px;height:50px"><span class="ic" style="width:30px;height:30px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span></span><b>Cobertura<br>nacional</b><span class="ok" id="l2k1"><span class="ic" style="width:26px;height:26px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></div><div class="ben wcard" id="l2b2"><span class="tdot" style="width:50px;height:50px"><span class="ic" style="width:30px;height:30px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v10M14.5 9.5c0-1.4-1.1-2-2.5-2s-2.5.7-2.5 2 1.1 1.8 2.5 2.1 2.5.8 2.5 2.2-1.1 2-2.5 2-2.5-.6-2.5-2"/></svg></span></span><b>Reembolso</b><small>em várias categorias</small><span class="ok" id="l2k2"><span class="ic" style="width:26px;height:26px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></div></div>
+    </div>
+    <div class="lc clip" id="l3" data-start="37.281" data-duration="5.672" data-track-index="0">
+      <div class="peo"><div class="pe wcard" id="l3p0"><span class="tdot" style="width:58px;height:58px"><span class="ic" style="width:34px;height:34px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg></span></span><b>Você</b></div><div class="pe wcard" id="l3p1"><span class="tdot" style="width:58px;height:58px"><span class="ic" style="width:34px;height:34px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3c0 5.9-8 10.5-8 10.5z"/></svg></span></span><b>Familiares</b></div><div class="pe wcard" id="l3p2"><span class="tdot" style="width:58px;height:58px"><span class="ic" style="width:34px;height:34px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.3"/></svg></span></span><b>Sócios</b></div><div class="pe wcard" id="l3p3"><span class="tdot" style="width:58px;height:58px"><span class="ic" style="width:34px;height:34px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span></span><b>Colaboradores</b></div></div>
+    </div>
+    <div class="lc clip" id="l4" data-start="42.953" data-duration="4.014" data-track-index="0">
+      <div class="lcard wcard" id="l4c" style="box-shadow:0 18px 44px rgba(2,8,20,.45),0 0 0 7px rgba(20,184,166,.55)"><span class="tdot" style="width:88px;height:88px"><span class="ic" style="width:52px;height:52px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></span>
+        <div><i class="lk">Exclusivo para</i><b class="lt" style="font-size:58px;color:#0F766E">CNPJ/MEI</b></div>
+        <span class="vid" id="l4v">A partir de<br><b>2 vidas</b></span></div>
+    </div>
+    <div class="lc clip" id="l5" data-start="46.967" data-duration="4.482" data-track-index="0">
+      <div class="lcard wcard" id="l5c" style="box-shadow:0 20px 44px rgba(2,8,20,.5),0 0 0 7px rgba(20,184,166,.5)"><span class="tdot" style="width:84px;height:84px"><span class="ic" style="width:50px;height:50px;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></span>
+        <div><b class="lt" style="color:#0F766E">Solicite sua cotação</b><i class="lk2">Preencha o formulário</i></div></div><span id="l5r"></span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l0c",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.9)"},2.713);
+    tl.fromTo("#l0x",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},4.316);
+    tl.fromTo("#l0x",{x:0},{keyframes:[{x:-9,duration:0.04},{x:7,duration:0.04},{x:-3,duration:0.04},{x:0,duration:0.05}],immediateRender:false},4.516);
+    tl.fromTo("#l0c",{x:0},{keyframes:[{x:-12,duration:0.05},{x:10,duration:0.05},{x:-5,duration:0.05},{x:0,duration:0.06}],immediateRender:false},5.483);
+    tl.to("#l0",{opacity:0,y:30,duration:0.18,ease:"power2.in"},7.131);
+    tl.fromTo("#l1c",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.9)"},15.633);
+    tl.fromTo("#l1a",{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(1.9)"},17.462);
+    tl.fromTo("#l1b",{opacity:0,scale:0.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(1.9)"},19.031);
+    tl.fromTo("#l1b",{scale:1},{scale:1.08,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},20.664);
+    tl.to("#l1",{opacity:0,y:30,duration:0.18,ease:"power2.in"},22.328);
+    tl.fromTo("#l2b0",{opacity:0,y:70,rotationX:-60,transformPerspective:900},{opacity:1,y:0,rotationX:0,duration:0.42,ease:"back.out(1.5)"},31.243);
+    tl.fromTo("#l2k0",{opacity:0,scale:0.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(1.9)"},31.538);
+    tl.fromTo("#l2b1",{opacity:0,y:70,rotationX:-60,transformPerspective:900},{opacity:1,y:0,rotationX:0,duration:0.42,ease:"back.out(1.5)"},33.124);
+    tl.fromTo("#l2k1",{opacity:0,scale:0.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(1.9)"},33.524);
+    tl.fromTo("#l2b2",{opacity:0,y:70,rotationX:-60,transformPerspective:900},{opacity:1,y:0,rotationX:0,duration:0.42,ease:"back.out(1.5)"},34.511);
+    tl.fromTo("#l2k2",{opacity:0,scale:0.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(1.9)"},34.911);
+    tl.to("#l2",{opacity:0,y:30,duration:0.18,ease:"power2.in"},36.279);
+    tl.fromTo("#l3p0",{opacity:0,y:60,scale:0.8},{opacity:1,y:0,scale:1,duration:0.36,ease:"back.out(1.7)"},37.301);
+    tl.fromTo("#l3p1",{opacity:0,y:60,scale:0.8},{opacity:1,y:0,scale:1,duration:0.36,ease:"back.out(1.7)"},38.284);
+    tl.fromTo("#l3p2",{opacity:0,y:60,scale:0.8},{opacity:1,y:0,scale:1,duration:0.36,ease:"back.out(1.7)"},39.234);
+    tl.fromTo("#l3p3",{opacity:0,y:60,scale:0.8},{opacity:1,y:0,scale:1,duration:0.36,ease:"back.out(1.7)"},39.831);
+    tl.fromTo("#l3p0",{scale:1},{scale:1.06,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},41.82);
+    tl.fromTo("#l3p1",{scale:1},{scale:1.06,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},41.88);
+    tl.fromTo("#l3p2",{scale:1},{scale:1.06,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},41.94);
+    tl.fromTo("#l3p3",{scale:1},{scale:1.06,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},42);
+    tl.to("#l3",{opacity:0,y:30,duration:0.18,ease:"power2.in"},42.753);
+    tl.fromTo("#l4c",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},42.953);
+    tl.fromTo("#l4c",{x:0},{keyframes:[{x:-9,duration:0.04},{x:7,duration:0.04},{x:-3,duration:0.04},{x:0,duration:0.05}],immediateRender:false},43.153);
+    tl.fromTo("#l4c",{scale:1},{scale:1.05,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},44.488);
+    tl.fromTo("#l4v",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},45.582);
+    tl.fromTo("#l4v",{x:0},{keyframes:[{x:-9,duration:0.04},{x:7,duration:0.04},{x:-3,duration:0.04},{x:0,duration:0.05}],immediateRender:false},45.782);
+    tl.fromTo("#l4v",{scale:1},{scale:1.12,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},46.215);
+    tl.to("#l4",{opacity:0,y:30,duration:0.18,ease:"power2.in"},46.767);
+    tl.fromTo("#l5c",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.42,ease:"back.out(1.9)"},46.997);
+    tl.fromTo("#l5c",{scale:1},{scale:0.95,duration:0.1,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},48.657);
+    tl.fromTo("#l5r",{opacity:0.9,scale:0.4},{opacity:0,scale:4,duration:0.6,ease:"power2.out",immediateRender:false},48.687);
+    tl.fromTo("#l5c",{scale:1},{scale:1.05,duration:0.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},50.598);
+    tl.to("#l5",{opacity:0,y:30,duration:0.18,ease:"power2.in"},51.249);
+    window.__timelines["lc"] = tl;
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <style>
+@font-face{font-family:"Montserrat";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-700.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-800.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:900;font-style:normal;font-display:block;src:url("assets/fonts/Montserrat-900.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-400.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-500.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-normal-600.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/Poppins-800.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SairaSemiCondensed-normal-700.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-weight:800;font-style:normal;font-display:block;src:url("assets/fonts/SairaSemiCondensed-normal-800.woff2") format("woff2");}
+#root{position:absolute;inset:0;overflow:visible;font-family:"Poppins",Arial,sans-serif;color:#fff;}
+.ic{display:inline-flex;}
+.ic svg{width:100%;height:100%;}
+.wcard{background:#fff;color:#0B1F3A;border-radius:28px;box-shadow:0 18px 44px rgba(2,8,20,.45);}
+.tdot{border-radius:50%;background:#0F766E;display:flex;align-items:center;justify-content:center;flex:none;}
+.chip{display:flex;align-items:center;gap:14px;height:84px;padding:0 34px 0 12px;border-radius:44px;background:#fff;color:#0B1F3A;border:3px solid #fff;font-family:"Saira Semi Condensed",Arial,sans-serif;font-weight:800;font-size:46px;line-height:1;text-transform:uppercase;white-space:nowrap;box-shadow:0 14px 34px rgba(2,8,20,.45);}
+.chip .cd{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:#0F766E;}
+.chip.or{background:#C2410C;color:#fff;} .chip.or .cd{background:#fff;}
+.chip.rd{background:#DC2626;color:#fff;} .chip.rd .cd{background:#fff;}
+.chip.gr{background:#16A34A;color:#fff;} .chip.gr .cd{background:#fff;}
+.chip.nv{background:#0B1F3A;color:#fff;border-color:rgba(153,246,228,.85);} .chip.nv .cd{background:#14B8A6;}
+
+.lf{position:absolute;left:0;width:1080px;bottom:487px;display:flex;justify-content:center;}
+.lf>div{max-width:920px;padding:6px 18px;border-radius:12px;background:rgba(3,10,23,.78);text-align:center;font-family:"Poppins",Arial,sans-serif;font-weight:500;font-size:19px;line-height:1.3;color:#fff;}
+  </style>
+  <div id="root" data-composition-id="lf" data-width="1080" data-height="1920">
+
+    <div class="lf clip" id="lf-0" data-start="0.3" data-duration="7.031" data-track-index="0"><div id="lf-0i">Consulte condições e elegibilidade. Condições sujeitas à análise comercial.</div></div>
+    <div class="lf clip" id="lf-1" data-start="7.331" data-duration="8.302" data-track-index="0"><div id="lf-1i">Consulte condições e elegibilidade. Valores sujeitos à faixa etária e região.</div></div>
+    <div class="lf clip" id="lf-2" data-start="15.633" data-duration="6.915" data-track-index="0"><div id="lf-2i">Valores referenciais sujeitos às regras da operadora. Valores sujeitos à faixa etária e região.</div></div>
+    <div class="lf clip" id="lf-3" data-start="22.548" data-duration="2.539" data-track-index="0"><div id="lf-3i">Cobertura e rede sujeitas à modalidade contratada. Consulte condições e elegibilidade.</div></div>
+    <div class="lf clip" id="lf-4" data-start="31.223" data-duration="5.256" data-track-index="0"><div id="lf-4i">Cobertura e rede sujeitas à modalidade contratada. Consulte condições e elegibilidade.</div></div>
+    <div class="lf clip" id="lf-5" data-start="36.479" data-duration="6.474" data-track-index="0"><div id="lf-5i">Consulte condições e elegibilidade. Condições sujeitas à análise comercial.</div></div>
+    <div class="lf clip" id="lf-6" data-start="42.953" data-duration="4.014" data-track-index="0"><div id="lf-6i">Consulte condições e elegibilidade. Valores sujeitos à faixa etária e região.</div></div>
+    <div class="lf clip" id="lf-7" data-start="46.967" data-duration="4.482" data-track-index="0"><div id="lf-7i">Valores referenciais sujeitos às regras da operadora. Valores sujeitos à faixa etária e região.</div></div>
+    <div class="lf clip" id="lf-8" data-start="51.449" data-duration="4.483" data-track-index="0"><div id="lf-8i">Consulte condições e elegibilidade. Cobertura e rede sujeitas à modalidade contratada.</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#lf-0i",{opacity:0},{opacity:1,duration:0.25},0.3);
+    tl.fromTo("#lf-1i",{opacity:0},{opacity:1,duration:0.25},7.331);
+    tl.fromTo("#lf-2i",{opacity:0},{opacity:1,duration:0.25},15.633);
+    tl.fromTo("#lf-3i",{opacity:0},{opacity:1,duration:0.25},22.548);
+    tl.fromTo("#lf-4i",{opacity:0},{opacity:1,duration:0.25},31.223);
+    tl.fromTo("#lf-5i",{opacity:0},{opacity:1,duration:0.25},36.479);
+    tl.fromTo("#lf-6i",{opacity:0},{opacity:1,duration:0.25},42.953);
+    tl.fromTo("#lf-7i",{opacity:0},{opacity:1,duration:0.25},46.967);
+    tl.fromTo("#lf-8i",{opacity:0},{opacity:1,duration:0.25},51.449);
+    window.__timelines["lf"] = tl;
+  </script>
+</template>
